@@ -1,0 +1,133 @@
+/* Write your global styles here, in PostCSS syntax */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'LCD';
+    src: url('/fonts/digital-7/digital-7.ttf') format('truetype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Disable text selection for all elements */
+body {
+  user-select: none;        /* Standard */
+  -webkit-user-select: none; /* Chrome, Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* Internet Explorer/Edge */
+}
+
+
+/* scroll shadow */
+
+.scroll-shadow {
+    position: absolute;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: 40px;
+    background: red;
+    pointer-events: none;
+}
+
+/* remove scroll shadow on desktop
+@media (min-width: 1024px) {
+    .scroll-shadow {
+        height: 0px;
+    }
+}
+*/
+
+.shadow-top {
+    top: 0;
+    background: linear-gradient(180deg, rgba(63, 63, 63, 1), transparent);
+    opacity: 0;
+}
+
+.shadow-bottom {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(63, 63, 63, 1), transparent);
+}
+
+
+.ol-zoom {
+    left: auto !important;
+    top: auto !important;
+    right: .5em;
+    bottom: 2.5em; 
+}
+
+.ol-control button {
+
+    margin:1px 0 0 0 !important;
+}
+
+
+.ol-attribution {
+    z-index:50; /* to pull it over the Google logo */
+}
+
+.ol-attribution ul {
+    line-height:15px;
+}
+
+.ol-attribution ul li {
+    font-size:10px;
+}
+
+.ol-touch .ol-control button {
+    font-size: 1em !important;
+} 
+
+/* flashing neon green button */
+
+.flashing-button {
+    color: #eeeeee;
+    font-family: sans-serif;
+    animation: glowing 1300ms infinite;
+}
+
+@keyframes glowing {
+    0% {
+        background-color: #2ba805;
+        box-shadow: 0 0 5px #2ba805;
+    }
+    50% {
+        background-color: #49e819;
+        box-shadow: 0 0 20px #49e819;
+    }
+    100% {
+        background-color: #2ba805;
+        box-shadow: 0 0 5px #2ba805;
+    }
+}
+
+/* flashing between background colour and white */
+  
+@keyframes pulseToWhite {
+    0% {
+        /*color: rgb(55 65 81);*/
+        background-color:  #808080; 
+        box-shadow: 0 0 5px  #808080;
+        /*background-color: var(--top-menu-color);
+        box-shadow: 0 0 5px var(--top-menu-color); */
+    }
+    50% {
+        /*color: black;*/
+        background-color: white;
+        box-shadow: 0 0 20px white;
+    }
+    100% {
+        /*color: rgb(55 65 81);*/
+        background-color:  #808080; 
+        box-shadow: 0 0 5px  #808080;
+        /*background-color: var(--top-menu-color);
+        box-shadow: 0 0 5px var(--top-menu-color); */
+    }
+}
+
+.animate-pulse-to-white {
+    animation: pulseToWhite 1s infinite;
+}
+

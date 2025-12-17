@@ -1,0 +1,9 @@
+[
+    { "id": "sparrows", "treeDepth": 4, "plannable": false, "colour": "#1D0200", "visible": false, "order": 0, "panelColour": "#CFA19C" },  
+    { "id": "squirrels", "treeDepth": 4, "plannable": false, "colour": "#2A3439", "visible": false, "order": 0, "panelColour": "#BFCBD0" },  
+    { "id": "hedgehogs", "treeDepth": 4, "plannable": false, "colour":  "#4A3F35", "visible": false, "order": 0, "panelColour": "#D6C6B2" },
+    { "id": "blackbirds", "treeDepth": 4, "plannable": false, "colour":  "#0D0D1A", "visible": false, "order": 0, "panelColour": "#B0B8C4" },
+    { "id": "bird-feeders", "treeDepth": 4, "plannable": true, "colour":  "#191970", "visible": false, "order": 0, "panelColour": "#C2C2E0" }, 
+    { "id": "oaks", "treeDepth": 4, "plannable": true, "colour":  "#3B2F2F", "visible": false, "order": 0, "panelColour": "#C9A882" },
+    { "id": "pines", "treeDepth": 4, "plannable": true, "colour":  "#1B3A2B", "visible": false, "order": 0, "panelColour": "#BFD8C2" }
+]

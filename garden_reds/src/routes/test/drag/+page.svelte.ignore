@@ -1,0 +1,75 @@
+<script>
+    import { onMount } from 'svelte';
+  
+    let panelStyle = {
+      left: '10px',
+      bottom: '10px',
+    };
+  
+    // Restore position from localStorage
+    onMount(() => {
+      const savedPosition = localStorage.getItem('panelPosition');
+      if (savedPosition) {
+        panelStyle = JSON.parse(savedPosition);
+      }
+    });
+  
+    function onDragStart(event) {
+      // Store initial mouse position
+      event.dataTransfer.setDragImage(new Image(), 0, 0); // Hide drag image
+      event.target.startX = event.clientX - parseInt(panelStyle.left);
+      event.target.startY = event.clientY - parseInt(panelStyle.bottom);
+    }
+  
+    function onDrag(event) {
+      if (event.clientX === 0 && event.clientY === 0) return; // Skip invalid drag events
+      panelStyle.left = event.clientX - event.target.startX + 'px';
+      panelStyle.bottom = window.innerHeight - event.clientY + event.target.startY + 'px';
+    }
+  
+    function onDragEnd() {
+      // Save position to localStorage
+      localStorage.setItem('panelPosition', JSON.stringify(panelStyle));
+    }
+  </script>
+  
+  <style>
+    .draggable-panel {
+      position: fixed;
+      background: white;
+      border: 1px solid black;
+      padding: 10px;
+      z-index: 1000;
+      cursor: grab;
+    }
+  </style>
+  
+  <div
+    class="draggable-panel"
+    draggable="true"
+    style="left: {panelStyle.left}; bottom: {panelStyle.bottom};"
+    on:dragstart={onDragStart}
+    on:drag={onDrag}
+    on:dragend={onDragEnd}
+  >
+    Drag me!
+  </div>
+  <div id="map" style="width: 100%; height: 100vh;"></div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/ol/ol.js"></script>
+  <script>
+    // Initialize OpenLayers map
+    const map = new ol.Map({
+      target: 'map',
+      layers: [
+        new ol.layer.Tile({
+          source: new ol.source.OSM(),
+        }),
+      ],
+      view: new ol.View({
+        center: ol.proj.fromLonLat([0, 0]),
+        zoom: 2,
+      }),
+    });
+  </script>
+  

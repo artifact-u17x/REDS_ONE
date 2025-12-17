@@ -1,0 +1,40 @@
+@import 'ol/ol.css';
+
+/*
+.ol-zoom {
+    left: auto !important;
+    top: auto !important;
+    right: .5em;
+    bottom: 2.5em; 
+}
+*/
+
+.ol-control button {
+
+    margin:1px 0 0 0 !important;
+}
+
+
+.ol-attribution {
+    z-index:50; /*to pull it over the Google logo */
+}
+
+.ol-attribution ul {
+    line-height:15px;
+}
+
+.ol-attribution ul li {
+    font-size:10px;
+}
+
+.ol-touch .ol-control button {
+    font-size: 1em !important;
+} 
+
+.ol-scale-line {
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    top: 50% !important;
+    border-radius: 2px !important;
+    height: 21px !important; /* or whatever value you want */
+}

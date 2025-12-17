@@ -1,0 +1,12 @@
+*
+!/public/
+!.gitignore
+!/models/
+/models/*
+!/models/scripts/
+/models/scripts/*
+!/models/scripts/1/
+/models/scripts/1/*
+!/models/scripts/1/sparrowModelBenVersion.R
+!/models/scripts/1/sparrowModelParameterisedEnvironment.RData
+
